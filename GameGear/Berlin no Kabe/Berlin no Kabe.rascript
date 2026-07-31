@@ -35,7 +35,9 @@ class StageEnum
     function current() => byte(0x001A)
     function is(lookup) => this.current() == lookup.id
     function was(lookup) => prev(this.current()) == lookup.id
-    function complete(lookup) => this.is(lookup) && mode() == mode_game && on_screen_message() == message_stage_clear
+    function complete(lookup) => this.is(lookup) && mode() == mode_game && 
+                                 on_screen_message() == message_stage_clear &&
+                                 prev(on_screen_message()) != message_stage_clear
     
     // World 1: Ice
     stage_1_1 = LookupItem(0x00, "Stage 1-1")
@@ -108,7 +110,7 @@ class StageEnum
 
 // Stage 1 boss: The penguin will occassionally jump, which releases icicles from the ceiling. Just dodge them.
 
-// Stage 2-3: knock out two spaces on the top level. The hedgehogs will only step over run, so three of them
+// Stage 2-3: knock out two spaces on the top level. The hedgehogs will only step over one, so three of them
 // will turn around.
 
 // The second shop is after Stage 2-3. If you had to continue, rebuy the doubler and hammer upgrades.
@@ -187,6 +189,8 @@ rich_presence_display("{0} | {1} | {2} extra {3} | {4} {5}",
    rich_presence_value("Credits", remaining_continues()),
    rich_presence_lookup("CreditsPlurality", remaining_continues(), {1:"credit"}, fallback="credits")
 )
+
+function brightness() => byte(0x0038)
 
 achievement("Penguin Plummeted", "Defeat the boss of world 1", 5, type="progression",
     trigger = Stage.complete(Stage.stage_1_boss)
