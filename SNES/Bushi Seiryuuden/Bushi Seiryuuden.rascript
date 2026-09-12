@@ -786,7 +786,7 @@ for chapter in areas
 // Enter SE hut, talk to Okami
 // Talk to Ido at the beach, complete training
 // Return home, look right twice, and take the Memento Sword
-achievement("Hierloom", "Collect the Memento Sword", 2,
+achievement("Hierloom", "Collect the Memento Sword", 2, type="progression",
     trigger = trigger_first_person(1, 1) && trigger_changed(byte(0xf5b2), 1)
 )
 // Return to SE Hut, talk to Okami
@@ -812,7 +812,7 @@ achievement("Hierloom", "Collect the Memento Sword", 2,
 // Talk to the West Gate Guard
 // Complete the battle
 // Talk to the East Gate Guard
-achievement("Beyond the Gates", "Make it past both guards", 3,
+achievement("Beyond the Gates", "Make it past both guards", 3, type="progression",
     trigger = trigger_first_person(1, 3) && trigger_changed(byte(0xF592), 9)
 )
 // Go up the hill just to the right of the gate and step on the circle
@@ -842,7 +842,7 @@ achievement("Beyond the Gates", "Make it past both guards", 3,
 
 // [[Overlook Village]] (Lv5)
 // Go west to the red lake
-achievement("A Change of Color", "Take Woku to the red lake", 3,
+achievement("A Change of Color", "Take Woku to the red lake", 3, type="progression",
     trigger = trigger_first_person(1, 6) && trigger_changed(byte(0xF5A0), 1)
 )
 // Go all the way east, then north to the village. (There's a bell just west of the village)
@@ -892,7 +892,7 @@ achievement("A Change of Color", "Take Woku to the red lake", 3,
 // Fly up the cliff and jump into the boss battle
 // You can only hurt it when it's eyes are open, so defend until then
 // If it backs you too close to the edge, high jump over it
-achievement("Fungal Deflection", "Defeat the Demon Shroom", 5,
+achievement("Fungal Deflection", "Defeat the Demon Shroom", 5, type="progression",
     trigger = trigger_platforming() && current_area() == 6 &&
               byte(0xF592) == 0x14 && prev(byte(0xF592)) == 0x13
 )
@@ -925,7 +925,7 @@ achievement("Fungal Deflection", "Defeat the Demon Shroom", 5,
 // [[Mt. Celestial Area]]
 // Go north to the green lake (nearest save is west)
 // ((SAVE 3 - Lv14 2:56 | Lv13 2:23)) - go east to Mt. Celestial Area [Navin save does not have liquor]
-achievement("It Ain't Easy Being Green", "Take Woku to the green lake", 3,
+achievement("It Ain't Easy Being Green", "Take Woku to the green lake", 3, type="progression",
     trigger = trigger_first_person(2, 6) && trigger_changed(byte(0xF620), 1)
 )
 // Enter the cave east of the house (Celestial Rock)
@@ -950,8 +950,8 @@ achievement("It Ain't Easy Being Green", "Take Woku to the green lake", 3,
 // Slash them in order and six will appear
 // Slash them in order and one will appear by the water
 // Slash it and a cave will appear
-achievement("Whack-a-mole", "Convince the messengers of the earth to reveal the underground path", 2,
-    trigger_overworld() && byte(0xF558) == 6 && prev(byte(0xF558)) == 5
+achievement("Whack-a-mole", "Convince the messengers of the earth to reveal the underground path", 2, type="progression",
+    trigger = trigger_overworld() && byte(0xF558) == 6 && prev(byte(0xF558)) == 5
 )
 // Enter the cave
 // Walk down the steps until you're standing next to the long blue pillar
@@ -989,7 +989,7 @@ achievement("Whack-a-mole", "Convince the messengers of the earth to reveal the 
 
 // [[Mt. Celestial Area]]
 // Enter the hermit's cave, look left twice, and talk to him.
-achievement("It's Your Sword Now", "Return the hermit's sword to him", 3,
+achievement("It's Your Sword Now", "Return the hermit's sword to him", 3, type="progression",
     trigger = trigger_first_person(2, 6) && trigger_changed(byte(0xF5C6), 1)
 )
 // Learn the Falling Leaf Slice
@@ -1018,7 +1018,7 @@ achievement("It's Your Sword Now", "Return the hermit's sword to him", 3,
 // Use woku to kill the flying enemy, then step on the other enemy so you can get up to [TEARDROP 12]
 // Continue through the area to return to the overworld
 // Place the mirror on the altar
-achievement("End of Winter", "Return the Chronicle Mirror to its altar", 3,
+achievement("End of Winter", "Return the Chronicle Mirror to its altar", 3, type="progression",
     trigger = trigger_overworld() && trigger_changed(byte(0xF5BE), 1)
 )
 // Go back across the water, then east to the next area
@@ -1050,7 +1050,7 @@ achievement("End of Winter", "Return the Chronicle Mirror to its altar", 3,
 // Go right, then up, and all the way left for a Wind God
 // Go all the way right to the next area
 // Boss fight! Hit the beak when it attacks the center of the first targeted area
-achievement("Beak Smacker", "Defeat the giant bird", 5,
+achievement("Beak Smacker", "Defeat the giant bird", 5, type="progression",
     trigger = trigger_platforming() && current_life() > 0 &&
               current_area() == 8 && current_subarea() == 5 &&
               prev(byte(0x04E3)) > 0 && prev(byte(0x04E4)) == 0 && // from positive value (less than 256)
@@ -1105,7 +1105,7 @@ achievement("Beak Smacker", "Defeat the giant bird", 5,
 // Talk to the man, then try to leave twice
 // ((Save 6 - Lv22 5:58 | Lv21 4:45))
 // Head to the yellow lake and send Woku in
-achievement("Song of Life Siphon", "Take Woku to the yellow lake", 3,
+achievement("Song of Life Siphon", "Take Woku to the yellow lake", 3, type="progression",
     trigger = trigger_first_person(3, 8) && trigger_changed(byte(0xF622), 1)
 )
 // Go north back to the Crossroads
@@ -1195,7 +1195,7 @@ achievement("Song of Life Siphon", "Take Woku to the yellow lake", 3,
 // [[Mount Fireblood]]
 // ((Save 7 - Lv27 7:28 | Lv27 6:26))
 // Go south and talk to Watari
-achievement("Upward Thrust", "Learn the upward thrust", 5,
+achievement("Upward Thrust", "Learn the upward thrust", 5, type="progression",
     trigger = trigger_first_person(3, 4) && trigger_changed(byte(0xF5F2), 3)
 )
 // Walk right back into Mountain Shore
@@ -1234,7 +1234,7 @@ achievement("Upward Thrust", "Learn the upward thrust", 5,
 // After he turns you into a monster, press B to break the spell
 // You can only hit him (with the sword) when he's casting a spell
 // If you're not close enough to hit him, dodge the spell (wind=his row, thunder=his column, fire=targetted)
-achievement("Power is Power", "Defeat the phantom", 5,
+achievement("Power is Power", "Defeat the phantom", 5, type="progression",
     trigger = trigger_platforming() && 
               current_area() == 4 && current_subarea() == 4 &&
               byte(0xF5D4) == 0x0C && prev(byte(0xF5D4)) == 0x0B
@@ -1283,7 +1283,7 @@ achievement("Power is Power", "Defeat the phantom", 5,
 
 // [[Outer Village]]
 // Approach the blue lake
-achievement("How Fetching", "Take Woku to the blue lake", 3,
+achievement("How Fetching", "Take Woku to the blue lake", 3, type="progression",
     trigger = trigger_first_person(4, 4) && trigger_changed(byte(0xF624), 1)
 )
 // Enter the village
@@ -1336,7 +1336,7 @@ achievement("How Fetching", "Take Woku to the blue lake", 3,
 // Jump in the big hole
 // Fall all the way down to the bottom
 // Jump up on the left ledge and walk over the gate
-achievement("Going Down", "Enter the underworld", 5,
+achievement("Going Down", "Enter the underworld", 5, type="progression",
     trigger = current_world() == 5 && current_area() == 4 && 
               trigger_changed(byte(0xF55C), 0x0D)
 )
@@ -1413,13 +1413,13 @@ achievement("Going Down", "Enter the underworld", 5,
 // Climb the purple platforms, then fly across the gap to the squat point again
 // Go through, then climb up in a leftwardly manner to reach the entrance, and leave
 // Step up to the northern stone and talk to the ghosts
-achievement("Downward Thrust", "Learn the downward thrust", 5,
+achievement("Downward Thrust", "Learn the downward thrust", 5, type="progression",
     trigger = trigger_first_person(5, 1) && trigger_changed(byte(0xF5B4), 3)
 )
 // Immediately get thrown into a boss fight
 // Defeat the four spirits (use shield blast when they line up), then attack the boss. Repeat five times
 //  If you don't defeat the spirits fast enough, the boss will charge you
-achievement("It's Not Over Yet", "Defeat Brother God of the Sea", 5,
+achievement("It's Not Over Yet", "Defeat Brother God of the Sea", 5, type="progression",
     trigger = current_world() == 5 && current_area() == 1 &&
               byte(0xF55C) == 0x19 && prev(byte(0xF55C)) == 0x18
 )
@@ -1834,7 +1834,7 @@ achievement("It's the Thought That Counts", "Buy the Kimono", 5,
 // ((Save 16 - Lv43 15:14 | Lv50 17:52))
 // Continue towards the northwest corner of the island
 // Defeat the dragon 
-achievement("Dragon Slayer", "Collect the Eye of the Dragon", 10,
+achievement("Dragon Slayer", "Collect the Eye of the Dragon", 10, type="progression",
     trigger = trigger_overworld() && 
               measured(bitcount(0xf5f4) == 8) &&
               byte(0xf55c) == 0x27 && prev(byte(0xf55c)) == 0x26
@@ -1880,7 +1880,7 @@ achievement("Dragon Slayer", "Collect the Eye of the Dragon", 10,
 // - use high jump followed by up thrust to hit him
 // - stand under the platforms to avoid the wave damage
 // - the light on the platform shows which direction it will move when you move
-achievement("Rematch", "Defeat Brother God of the Sea again", 10,
+achievement("Rematch", "Defeat Brother God of the Sea again", 10, type="win_condition",
     trigger = current_world() == 6 && current_area() == 2 && current_subarea() == 4 &&
               trigger_platforming() && current_life() > 0 &&
               word(0x0543) == 0 && prev(word(0xF543)) > 0
