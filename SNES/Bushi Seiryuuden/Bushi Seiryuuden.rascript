@@ -1988,12 +1988,14 @@ magatama_achievement("VIII", 1000, 10)
 magatama_achievement("IX",   1200, 10)
 
 achievement("Armband II", "Obtain five teardrops and upgrade your armband", 5,
-    trigger = trigger_platforming() && armband_strength() > prev(armband_strength()) &&
+    trigger = (trigger_platforming() || current_mode() == mode_firstperson) &&
+              armband_strength() > prev(armband_strength()) &&
               current_teardrops() == 5 && prev(current_teardrops()) == 4
 )
 
 achievement("Armband III", "Obtain fifteen teardrops and upgrade your armband", 10,
-    trigger = trigger_platforming() && armband_strength() > prev(armband_strength()) &&
+    trigger = (trigger_platforming() || current_mode() == mode_firstperson) && 
+              armband_strength() > prev(armband_strength()) &&
               current_teardrops() == 15 && prev(current_teardrops()) == 14
 )
 
