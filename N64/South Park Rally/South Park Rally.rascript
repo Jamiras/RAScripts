@@ -274,30 +274,36 @@ class PlayerData
 
     // Spring Cleaning
     // Memorial Day
-    function checkpoints() => dword(this.base + 0x04)
+    function checkpoints() => dword(this.base + 0x00)
 
     // Valentine's Day
-    function valentines_delivered() => byte(this.base + 0x04)
+    function valentines_delivered() => byte(this.base + 0x00)
 
     // Read-a-book Day (chickens)
     // Easter (eggs)
     // Pink Lemonade (lemonade)
     // Halloween (candy)
     // Thanksgiving (turkey)
-    function items_delivered() => dword(this.base + 0x04)
+    function items_delivered() => dword(this.base + 0x00)
 
     // Cow Days
-    function health() => float(this.base + 0x10)
+    function health() => float(this.base + 0x0C)
 
     // New Year's Eve
-    function seconds_remaining() => float(this.base + 0x10)
+    function seconds_remaining() => float(this.base + 0x0C)
 
     // Spring Cleaning
-    function laps_completed() => dword(this.base + 0x14)
+    function laps_completed() => dword(this.base + 0x10)
+    
+    // Memorial Day
+    function pot_pies_collected() => dword(this.base + 0x28)
 }
 
-function player(index) => PlayerData(tbyte(0x88be4) + 0x1098 + index * 0x2C)
+function player(index) => PlayerData(tbyte(0x88be4) + 0x109C + index * 0x2C)
 player1 = player(0)
+
+function player_inventory(index) => byte(tbyte(0x88ba8) + 0x09C3 + index * 8)
+function in_inventory(item) => player_inventory(0) == item || player_inventory(1) == item || player_inventory(2) == item
 
 achievement(
     title = "Cow Days", points = 5, type="progression",
@@ -644,17 +650,12 @@ achievement(
               dword(0x0B22AC) != 0 && dword(0x0B22B0) != 0 && dword(0x0B22B4) != 0
 )
 
-function collect_pot_pie(index) => trigger_when(dword(0x0B7AEC + index * 8) > prev(dword(0xB7AEC + index * 8)))
 achievement(
     title = "No Kitty! This is My Pot-Pie", points = 5,
     description = "Collect a pot pie in the Memorial Day championship race while having a kitty in your inventory",
     trigger = trigger_in_race(race_memorial_day) && trigger_start_race() &&
-             ((byte(0x0B271B) == weapon_kitty && collect_pot_pie(0)) ||
-              (byte(0x0B2723) == weapon_kitty && collect_pot_pie(0)) ||
-              (byte(0x0B272B) == weapon_kitty && collect_pot_pie(0)) ||
-              (byte(0x0B271B) == weapon_kitty && collect_pot_pie(1)) ||
-              (byte(0x0B2723) == weapon_kitty && collect_pot_pie(1)) ||
-              (byte(0x0B272B) == weapon_kitty && collect_pot_pie(1)))
+              trigger_when(player1.pot_pies_collected() > prev(player1.pot_pies_collected())) &&
+              in_inventory(weapon_kitty)
 )
 
 // Couldn't figure out how to not trigger when the player is flipped over by driving up a wall
