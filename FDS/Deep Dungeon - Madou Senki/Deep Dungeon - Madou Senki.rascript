@@ -8,6 +8,8 @@
 
 // When loading (mesen) press R1 to switch sides. Do not press L1, it causes "disk error"
 
+// To save: While in the dungeon, press Select to bring up the save menu, then select Save Game
+
 // https://strategywiki.org/wiki/Deep_Dungeon:_Madou_Senki/Gameplay
 // LV	EXP	HP	AP	AC	Suggested Floor
 // 01	0000	020	01	00	Floor 1
@@ -140,7 +142,7 @@ item_dagger = 0x0E
 // * Buy Battle Spear (200g)
 // * Descend
 // - Turn right (face east)
-// - Go to the second door on the left and enter it.
+// - Go to the second door on the left and go through it and the door behind it.
 // - Examine the trash to find money and easy monsters.
 // - If you encounter a bear, run away.
 // - Head back to the entrance.
@@ -152,6 +154,8 @@ item_dagger = 0x0E
 // - Repeat this until you have 200g, then buy a Scale armor
 // - Repeat this until you have 400g, then buy a Hand axe
 //   You do get some money back for trading in your old equipment.
+// - You should invest 60g in a Holy Water. It's the only way to cure poison in the dungeon.
+//   You can also cure poison by staying at the inn.
 
 achievement("First Steps", "Gain your first level", 2,
     trigger = in_game() && level() == 2 && prev(level()) == 1
@@ -197,7 +201,7 @@ achievement("A Simple Key", "Acquire the key", 5,
 //   two piles of trash here, then go through two doors, turn left and return to the ladder.
 // - The trash respawns on returning to the floor, so do that unless you need to go back to
 //   town to rest.
-// * Continue to farm this loop until you reach level 6.
+// * Continue to farm this loop until you reach level 6 (370XP).
 // * Once you hit level 6, start east from the ladder and this time go through the door.
 // - Walk to the wall, then turn north. Go one space away from the next door and save.
 // - Step north and fight the thief (or whatever it happens to be). If it's a thief, you'll
@@ -208,11 +212,11 @@ achievement("A Simple Key", "Acquire the key", 5,
 // * Once you have 1000g, go the entrance and take the locked door around to the 3F merchants.
 // - Buy a battle axe from the weapon shop (northwest shop of the merchant area).
 // * Go back and continue to farm the thief until you have 800g, then buy the Tome (Wood) from
-//   town. Used as an item, it casts the Blast spell, which will usually kill an enemy, but takes
-//   one HP to cast. But a dead enemy can't hit you, so a guaranteed loss of 1 HP is better than
-//   a random loss of 2-20HP.
+//   town [note: the menu scrolls]. Used as an item, it casts the Blast spell, which will usually
+//   kill an enemy, but takes one HP to cast. But a dead enemy can't hit you, so a guaranteed
+//   loss of 1 HP is better than a random loss of 2-20HP.
 // * Continue to grind to 3000g, then buy the banish blade from the 3F merchants.
-// * If you haven't made level 9 yet, that should be your next goal.
+// * If you haven't made level 9 yet, that should be your next goal (1060XP).
 
 // * Then, head down into floor 4.
 // - Note that Death Flies can poison you. You must use a Holy Water to cure it, so it's usually
@@ -253,7 +257,7 @@ achievement("Junior Adventurer", "Reach level 10", 5,
 //   at, but has a chance to randomly trap you in a wall (bug?). Make sure to save before you
 //   use it.
 
-// * At around level 11, and with the Tome, it's time to move on to floor 5.
+// * At around level 11 (1800XP), and with the Tome, it's time to move on to floor 5.
 // - From where you fought the shield, head south a couple paces, east eight paces, then north.
 // * Take the stairs down to floor 5.
 // - Turn west and go down the hallway. There are five traps to step over.
@@ -278,7 +282,7 @@ achievement("Was That Supposed to Be a Hoard?", "Collect the 12 piles of gold on
 
 // - Go back to floor 4.
 // - Head northeast in the cemetary to find another set of stairs going down to floor 5.
-// * Just hang out around the ladder and grind to level 13x (2810XP).
+// * Just hang out around the ladder and grind to level 13 (2810XP).
 // * Go north twice, then west until you come to a gap in the north wall. Step into
 //   it and use the boat.
 // - Proceed all the way north, all the way east, then north and east again to land.
@@ -308,9 +312,6 @@ achievement("Senior Adventurer", "Reach level 15", 5,
 achievement("Sword of Ruu", "Acquire the Sword of Ruu", 10, type="progression",
     trigger = at_location(6, 6, 3) && weapon() == 8 && prev(weapon()) < 8
 )
-
-// TODO: can you defeat Ruu without rescuing the princess? If so, the crown and princess
-//       achievements are not progression.
 
 // - Even with the Ruu's sword, it's still often more efficient to just use Blast.
 // - Grind to level 17 (5800xp)
@@ -344,7 +345,8 @@ achievement("The Missing Crown", "Find the crown", 5,
 //   way to level up for endgame. Unforunately, there's only the one, and there's quite
 //   a bit of dungeon to backtrack through to reset it.
 // - Continue down the hallway and enter the seventh door (three from the end).
-// - Inside you'll find the real Princess Etna. Give her the crown to proceed.
+// - Inside you'll find the real Princess Etna. Speak to her or give her the crown to proceed.
+//   WARNING: Do not accidentally attack her!
 //   NOTE: if you don't have the crown, she just ignores you. Trying to speak or examine
 //   her just sits in the menu in an infinite loop. You can press B to leave the menu
 //   and walk away.
