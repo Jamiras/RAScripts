@@ -12,9 +12,9 @@ function is_level_complete() => byte(0x000518) == 0xFF
 
 function complete_level_trigger(level) => is_in_level() && is_level_complete() && current_level() == level
 
-function achievement_complete_level(level, points) {
+function achievement_complete_level(level, points, type="progression") {
     achievement(
-        title = "Level " + level + " Complete", 
+        title = "Level " + level + " Complete", type=type,
         description = "Complete level " + level, 
         points = points,
         trigger = complete_level_trigger(level)
@@ -23,10 +23,10 @@ function achievement_complete_level(level, points) {
 
 achievement_complete_level(10, 5) // WZFS
 achievement_complete_level(20, 5) // ZTPZ
-achievement_complete_level(30, 5) // WYCZ
+achievement_complete_level(30, 10) // WYCZ
 achievement_complete_level(40, 10) // TX9W
 achievement_complete_level(50, 10) // 2TWX
-achievement_complete_level(60, 10) // YTKX
+achievement_complete_level(60, 10, "win_condition") // YTKX
 
 achievement(
     title = "Marathon",
@@ -80,7 +80,7 @@ function points() => points_1() + points_10() * 10 + points_100() * 100 +
 achievement(
     title = "20000 Points",
     description = "Have at least twenty thousand points",
-    points = 3,
+    points = 4,
     trigger = is_in_level() && (points_10k() >= 2 || points_100k() > 0 || points_1m() > 0 || points_10m() > 0)
 )
 
@@ -145,6 +145,7 @@ function achievement_no_pipes_challenge(level, points) {
         description = "Complete level " + level + " without using pipes",
         points = points,
         trigger = complete_level_trigger(level) && 
+                  trigger_when(is_level_complete()) &&
                   once(is_in_menu()) &&           // start the achievement any time the user is at the menu screen
                   never(is_actor_in_pipe(0)) // stop the achievement any time they go in a pipe
     )
@@ -161,8 +162,8 @@ function achievement_avoid_enemies_challenge(level, points) {
         title = "Level " + level + " Pacifist",
         description = "Complete level " + level + " without eliminating anyone",
         points = points,
-        trigger = complete_level_trigger(level) && is_actor_not_dead(1) &&
-                  is_actor_not_dead(2) && is_actor_not_dead(3) && is_actor_not_dead(4) &&
+        trigger = complete_level_trigger(level) && trigger_when(is_level_complete()) && 
+                  is_actor_not_dead(1) && is_actor_not_dead(2) && is_actor_not_dead(3) && is_actor_not_dead(4) &&
                   is_actor_not_dead(5) && is_actor_not_dead(6) && is_actor_not_dead(7)
     )
 }
@@ -172,8 +173,12 @@ function achievement_kill_all_enemies_challenge(level, points, actor1, actor2, a
         title = "Level " + level + " Massacre",
         description = "Complete level " + level + " after eliminating everyone",
         points = points,
-        trigger = complete_level_trigger(level) && is_actor_dead(actor1) && is_actor_dead(actor2) &&
-                  is_actor_dead(actor3) && is_actor_dead(actor4) && is_actor_dead(actor5)
+        trigger = complete_level_trigger(level) && trigger_when(is_level_complete()) &&
+                  trigger_when(is_actor_dead(actor1)) && 
+                  trigger_when(is_actor_dead(actor2)) &&
+                  trigger_when(is_actor_dead(actor3)) && 
+                  trigger_when(is_actor_dead(actor4)) && 
+                  trigger_when(is_actor_dead(actor5))
     )
 }
 
